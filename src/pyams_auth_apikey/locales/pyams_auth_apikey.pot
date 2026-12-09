@@ -1,28 +1,28 @@
 #
 # SOME DESCRIPTIVE TITLE
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE 1.0\n"
-"POT-Creation-Date: 2025-10-17 19:26+0200\n"
+"POT-Creation-Date: 2026-11-17 11:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: LANGUAGE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Lingua 4.15.0\n"
+"Generated-By: Lingua 4.16.2\n"
 
-#: ./src/pyams_auth_apikey/plugin.py:159
+#: ./src/pyams_auth_apikey/plugin.py:160
 #: ./src/pyams_auth_apikey/zmi/__init__.py:218
 #, python-format
 msgid "API key: {}"
 msgstr ""
 
-#: ./src/pyams_auth_apikey/plugin.py:367
+#: ./src/pyams_auth_apikey/plugin.py:370
 msgid "API keys authentication"
 msgstr ""
 
@@ -88,7 +88,7 @@ msgid "Selected principal can't be another API key!"
 msgstr ""
 
 #: ./src/pyams_auth_apikey/interfaces.py:84
-#: ./src/pyams_auth_apikey/zmi/container.py:159
+#: ./src/pyams_auth_apikey/zmi/container.py:166
 msgid "Activation date"
 msgstr ""
 
@@ -97,7 +97,7 @@ msgid "This key will be enabled only after this date"
 msgstr ""
 
 #: ./src/pyams_auth_apikey/interfaces.py:88
-#: ./src/pyams_auth_apikey/zmi/container.py:176
+#: ./src/pyams_auth_apikey/zmi/container.py:179
 msgid "Expiration date"
 msgstr ""
 
@@ -160,24 +160,24 @@ msgstr ""
 msgid "API keys configuration"
 msgstr ""
 
-#: ./src/pyams_auth_apikey/zmi/container.py:52
-#: ./src/pyams_auth_apikey/zmi/container.py:208
+#: ./src/pyams_auth_apikey/zmi/container.py:55
+#: ./src/pyams_auth_apikey/zmi/container.py:213
 msgid "API keys"
 msgstr ""
 
-#: ./src/pyams_auth_apikey/zmi/container.py:90
+#: ./src/pyams_auth_apikey/zmi/container.py:93
 msgid "Click icon to enable or disable this API key"
 msgstr ""
 
-#: ./src/pyams_auth_apikey/zmi/container.py:115
+#: ./src/pyams_auth_apikey/zmi/container.py:122
 msgid "Name"
 msgstr ""
 
-#: ./src/pyams_auth_apikey/zmi/container.py:127
+#: ./src/pyams_auth_apikey/zmi/container.py:134
 msgid "Label"
 msgstr ""
 
-#: ./src/pyams_auth_apikey/zmi/container.py:143
+#: ./src/pyams_auth_apikey/zmi/container.py:150
 msgid "Principal"
 msgstr ""
 
@@ -210,4 +210,11 @@ msgstr ""
 
 #: ./src/pyams_auth_apikey/zmi/__init__.py:220
 msgid "API key properties"
+msgstr ""
+
+#: ./src/pyams_auth_apikey/zmi/__init__.py:272
+msgid ""
+"Allowing an API key as request parameter can be a security breach, as request"
+" params can be displayed into webserver log files.<br />Please use this "
+"setting with care only in a controlled environment!"
 msgstr ""

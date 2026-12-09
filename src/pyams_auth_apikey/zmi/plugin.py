@@ -12,7 +12,7 @@
 
 """PyAMS_auth_apikey.zmi.plugin module
 
-This modules defines main API keys configuration management components.
+This module defines main API keys configuration management components.
 """
 
 from zope.interface import Interface
@@ -21,7 +21,7 @@ from pyams_auth_apikey.interfaces import IAPIKeyConfiguration
 from pyams_auth_apikey.zmi.interfaces import IAPIKeyConfigurationMenu
 from pyams_form.ajax import ajax_form_config
 from pyams_form.field import Fields
-from pyams_form.interfaces.form import IGroup
+from pyams_form.interfaces.form import IFormContent, IGroup
 from pyams_layer.interfaces import IPyAMSLayer
 from pyams_security.interfaces import ISecurityManager
 from pyams_security.interfaces.base import MANAGE_SECURITY_PERMISSION
@@ -61,9 +61,12 @@ class APIKeyConfigurationEditForm(AdminEditForm):
 
     fields = Fields(Interface)
 
-    def get_content(self):
-        """Content getter"""
-        return get_utility(ISecurityManager)
+
+# @adapter_config(required=(ISecurityManager, IAdminLayer, APIKeyConfigurationEditForm),
+#                 provides=IFormContent)
+# def api_key_configuration_content(context, request, form):
+#     """Content getter"""
+#     return get_utility(ISecurityManager)
 
 
 @adapter_config(name='apikey-configuration',

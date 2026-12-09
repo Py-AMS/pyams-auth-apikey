@@ -25,7 +25,7 @@ from pyramid.events import subscriber
 from zope.interface import Interface, Invalid
 
 from pyams_auth_apikey.interfaces import IAPIKey, IAPIKeyConfiguration
-from pyams_auth_apikey.zmi.interfaces import IAPIKeyContainerTable
+from pyams_auth_apikey.zmi.interfaces import IAPIKeyContainerTable, IAPIKeyContainerView
 from pyams_form.ajax import ajax_form_config
 from pyams_form.field import Fields
 from pyams_form.interfaces import DISPLAY_MODE
@@ -45,7 +45,7 @@ from pyams_utils.timezone import tztime
 from pyams_utils.url import absolute_url
 from pyams_viewlet.viewlet import viewlet_config
 from pyams_zmi.form import AdminModalAddForm, AdminModalEditForm, FormGroupChecker
-from pyams_zmi.helper.event import get_json_table_row_add_callback, get_json_table_row_refresh_callback
+from pyams_zmi.helper.event import get_json_table_row_add_event, get_json_table_row_refresh_event
 from pyams_zmi.interfaces import IAdminLayer, TITLE_SPAN_BREAK
 from pyams_zmi.interfaces.form import IFormTitle
 from pyams_zmi.interfaces.table import ITableElementEditor
@@ -60,7 +60,7 @@ from pyams_auth_apikey import _
 
 
 @viewlet_config(name='add-apikey.action',
-                context=ISecurityManager, layer=IAdminLayer, view=IAPIKeyContainerTable,
+                context=ISecurityManager, layer=IAdminLayer, view=IAPIKeyContainerView,
                 manager=IToolbarViewletManager, weight=10,
                 permission=MANAGE_SECURITY_PERMISSION)
 class APIKeyAddAction(ContextAddAction):
@@ -106,7 +106,7 @@ class APIKeyAddForm(AdminModalAddForm):
         expiration_date = self.widgets.get('expiration_date')
         if expiration_date is not None:
             now = tztime(datetime.now(timezone.utc))
-            expiration_date.value = now + timedelta(days=365)
+            expiration_date.value = (now + timedelta(days=365)).isoformat()
 
     def update_content(self, obj, data):
         """Update new content properties"""
@@ -185,9 +185,9 @@ class APIKeyAddFormRenderer(ContextRequestViewAdapter):
             return None
         sm = get_utility(ISecurityManager)
         return {
-            'callbacks': [
-                get_json_table_row_add_callback(sm, self.request,
-                                                IAPIKeyContainerTable, changes)
+            '@myams.events': [
+                get_json_table_row_add_event(sm, self.request,
+                                             IAPIKeyContainerTable, changes)
             ]
         }
 
@@ -261,6 +261,20 @@ class APIKeyPropertiesEditFormRequestParamsGroup(FormGroupChecker):
     weight = 20
 
 
+@viewlet_config(name='request-param.help',
+                context=IAPIKey, layer=IAdminLayer, view=APIKeyPropertiesEditFormRequestParamsGroup,
+                manager=IFormHeaderViewletManager, weight=10)
+class APIKeyPropertiesEditFormParamsHelp(AlertMessage):
+    """API key properties edit form params help"""
+
+    status = 'danger'
+
+    _message = _("Allowing an API key as request parameter can be a security breach, as request "
+                 "params can be displayed into webserver log files.<br />"
+                 "Please use this setting with care only in a controlled environment!")
+    message_renderer = 'markdown'
+
+
 @adapter_config(required=(IAPIKey, IAdminLayer, APIKeyPropertiesEditForm),
                 provides=IAJAXFormRenderer)
 class APIKeyPropertiesEditFormRenderer(ContextRequestViewAdapter):
@@ -273,9 +287,9 @@ class APIKeyPropertiesEditFormRenderer(ContextRequestViewAdapter):
         sm = get_utility(ISecurityManager)
         return {
             'status': 'success',
-            'message': self.request.localizer.translate(self.view.success_message),
-            'callbacks': [
-                get_json_table_row_refresh_callback(sm, self.request,
-                                                    IAPIKeyContainerTable, self.context)
+            '@myams.message': self.request.localizer.translate(self.view.success_message),
+            '@myams.events': [
+                get_json_table_row_refresh_event(sm, self.request,
+                                                 IAPIKeyContainerTable, self.context)
             ]
         }

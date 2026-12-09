@@ -7,7 +7,8 @@ Introduction
 
 This package is composed of a set of utility functions, usable into any Pyramid application.
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
     >>> config.registry.settings['zodbconn.uri'] = 'memory://'
 
@@ -131,13 +132,13 @@ Setting API key activation and expiration
 
 You can set an expiration and an activation date on each key:
 
-    >>> from datetime import datetime, timedelta
+    >>> from datetime import datetime, timedelta, timezone
     >>> from pyams_utils.timezone import tztime
 
     >>> apikey.active
     True
 
-    >>> now = tztime(datetime.utcnow())
+    >>> now = tztime(datetime.now(timezone.utc))
     >>> apikey.activation_date = now + timedelta(days=1)
     >>> apikey.active
     False

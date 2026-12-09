@@ -60,7 +60,7 @@ class IAPIKey(Interface):
 
     enabled = Bool(title=_("Enabled key?"),
                    description=_("Select 'no' to disable the key temporarily"),
-                   required=True,
+                   required=False,
                    default=True)
 
     label = TextLine(title=_("Key label"),
@@ -91,7 +91,7 @@ class IAPIKey(Interface):
 
     restrict_referrers = Bool(title=_("Restrict referrers"),
                               description=_("If this option is enabled, only selected referrers will be enabled"),
-                              required=True,
+                              required=False,
                               default=False)
 
     allowed_referrers = TextLineListField(title=_("Allowed referrers"),
@@ -101,7 +101,7 @@ class IAPIKey(Interface):
     allowed_as_request_param = Bool(title=_("Allowed as request param"),
                                     description=_("If 'yes', this API key can be sent as a request URL parameter "
                                                   "instead of an HTTP request header only"),
-                                    required=True,
+                                    required=False,
                                     default=False)
     
     request_param_name = TextLine(title=_("Request param name"),

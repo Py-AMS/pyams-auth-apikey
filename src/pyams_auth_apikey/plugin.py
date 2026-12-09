@@ -43,7 +43,6 @@ from pyams_utils.request import query_request
 from pyams_utils.timezone import tztime
 from pyams_utils.zodb import volatile_property
 
-
 __docformat__ = 'restructuredtext'
 
 from pyams_auth_apikey import LOGGER, _
@@ -156,7 +155,7 @@ class APIKey(Persistent, Contained):
             return get_principal(request, self.principal_id)
         translate = request.localizer.translate
         return PrincipalInfo(id=PRINCIPAL_ID_FORMATTER.format(prefix=APIKEY_PREFIX, login=self.name),
-                             title=translate(_("API key: {}")).format(self.label))
+                             title=translate(_("API key: {}")).format(self.label or self.name))
 
 
 def check_enabled(func=None, *, default=None):

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE 1.0\n"
-"POT-Creation-Date: 2025-10-17 19:26+0200\n"
+"POT-Creation-Date: 2026-11-17 11:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,13 +15,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Lingua 4.15.0\n"
 
-#: src/pyams_auth_apikey/plugin.py:159
+#: src/pyams_auth_apikey/plugin.py:160
 #: src/pyams_auth_apikey/zmi/__init__.py:218
 #, python-format
 msgid "API key: {}"
 msgstr "Clé d'API : {}"
 
-#: src/pyams_auth_apikey/plugin.py:367
+#: src/pyams_auth_apikey/plugin.py:370
 msgid "API keys authentication"
 msgstr "Authentification par clés d'API"
 
@@ -94,7 +94,7 @@ msgid "Selected principal can't be another API key!"
 msgstr "Le mandataire sélectionné ne peut pas être une autre clé d'API !"
 
 #: src/pyams_auth_apikey/interfaces.py:84
-#: src/pyams_auth_apikey/zmi/container.py:159
+#: src/pyams_auth_apikey/zmi/container.py:166
 msgid "Activation date"
 msgstr "Date d'activation"
 
@@ -103,7 +103,7 @@ msgid "This key will be enabled only after this date"
 msgstr "La clé ne sera active qu'à partir de cette date"
 
 #: src/pyams_auth_apikey/interfaces.py:88
-#: src/pyams_auth_apikey/zmi/container.py:176
+#: src/pyams_auth_apikey/zmi/container.py:179
 msgid "Expiration date"
 msgstr "Date d'expiration"
 
@@ -140,8 +140,8 @@ msgid ""
 "If 'yes', this API key can be sent as a request URL parameter instead of an "
 "HTTP request header only"
 msgstr ""
-"Si 'oui', cette clé d'API pourra être transmise via un paramètre de requête et "
-"non seulement via un en-tête HTTP"
+"Si 'oui', cette clé d'API pourra être transmise via un paramètre de requête "
+"et non seulement via un en-tête HTTP"
 
 #: src/pyams_auth_apikey/interfaces.py:107
 msgid "Request param name"
@@ -172,24 +172,24 @@ msgstr "Nom de l'en-tête HTTP utilisé pour fournir la clé d'API"
 msgid "API keys configuration"
 msgstr "Configuration des clés d'API"
 
-#: src/pyams_auth_apikey/zmi/container.py:52
-#: src/pyams_auth_apikey/zmi/container.py:208
+#: src/pyams_auth_apikey/zmi/container.py:55
+#: src/pyams_auth_apikey/zmi/container.py:213
 msgid "API keys"
 msgstr "Liste des clés d'API"
 
-#: src/pyams_auth_apikey/zmi/container.py:90
+#: src/pyams_auth_apikey/zmi/container.py:93
 msgid "Click icon to enable or disable this API key"
 msgstr "Cliquer pour activer ou désactiver cette clé"
 
-#: src/pyams_auth_apikey/zmi/container.py:115
+#: src/pyams_auth_apikey/zmi/container.py:122
 msgid "Name"
 msgstr "Nom"
 
-#: src/pyams_auth_apikey/zmi/container.py:127
+#: src/pyams_auth_apikey/zmi/container.py:134
 msgid "Label"
 msgstr "Libellé"
 
-#: src/pyams_auth_apikey/zmi/container.py:143
+#: src/pyams_auth_apikey/zmi/container.py:150
 msgid "Principal"
 msgstr "Mandataire"
 
@@ -225,6 +225,19 @@ msgstr "Ce nom de clé est déjà utilisé !"
 #: src/pyams_auth_apikey/zmi/__init__.py:220
 msgid "API key properties"
 msgstr "Propriété de la clé"
+
+#: src/pyams_auth_apikey/zmi/__init__.py:272
+msgid ""
+"Allowing an API key as request parameter can be a security breach, as "
+"request params can be displayed into webserver log files.<br />Please use "
+"this setting with care only in a controlled environment!"
+msgstr ""
+"L'utilisation d'une clé d'API comme paramètre de requête peut constituer une "
+"faille de sécurité, dans la mesure où ces paramètres peuvent être tracés "
+"dans les fichiers de logs du serveur web ou dans des outils de monitoring."
+"<br />Veuillez donc utiliser cette option uniquement dans des environnements "
+"parfaitement contrôlés pour lesquels l'accès aux fichiers de logs ou aux "
+"traces d'exécution est limité aux administrateurs !"
 
 #~ msgid "Plug-in: OAuth authentication"
 #~ msgstr "Module : Authentification par clés d'API"

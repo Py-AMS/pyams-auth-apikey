@@ -17,6 +17,8 @@ This module defines interfaces used by management interface.
 
 from zope.interface import Interface
 
+from pyams_table.interfaces import ITable
+
 
 __docformat__ = 'restructuredtext'
 
@@ -25,5 +27,9 @@ class IAPIKeyConfigurationMenu(Interface):
     """API key configuration menu marker interface"""
 
 
-class IAPIKeyContainerTable(Interface):
+class IAPIKeyContainerTable(ITable):
     """API key configuration table marker interface"""
+
+
+class IAPIKeyContainerView(Interface):
+    """API key configuration view marker interface"""
