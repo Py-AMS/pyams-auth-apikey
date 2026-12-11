@@ -21,18 +21,16 @@ from pyams_auth_apikey.interfaces import IAPIKeyConfiguration
 from pyams_auth_apikey.zmi.interfaces import IAPIKeyConfigurationMenu
 from pyams_form.ajax import ajax_form_config
 from pyams_form.field import Fields
-from pyams_form.interfaces.form import IFormContent, IGroup
+from pyams_form.interfaces.form import IGroup
 from pyams_layer.interfaces import IPyAMSLayer
 from pyams_security.interfaces import ISecurityManager
 from pyams_security.interfaces.base import MANAGE_SECURITY_PERMISSION
 from pyams_security_views.zmi import ISecurityMenu
 from pyams_utils.adapter import adapter_config
-from pyams_utils.registry import get_utility
 from pyams_viewlet.manager import viewletmanager_config
 from pyams_zmi.form import AdminEditForm, FormGroupChecker
 from pyams_zmi.interfaces import IAdminLayer
 from pyams_zmi.zmi.viewlet.menu import NavigationMenuItem
-
 
 __docformat__ = 'restructuredtext'
 
@@ -41,7 +39,7 @@ from pyams_auth_apikey import _
 
 @viewletmanager_config(name='apikey-configuration.menu',
                        context=ISecurityManager, layer=IAdminLayer,
-                       manager=ISecurityMenu, weight=17,
+                       manager=ISecurityMenu, weight=20,
                        provides=IAPIKeyConfigurationMenu,
                        permission=MANAGE_SECURITY_PERMISSION)
 class APIKeyConfigurationMenu(NavigationMenuItem):
@@ -60,13 +58,6 @@ class APIKeyConfigurationEditForm(AdminEditForm):
     title = _("API keys configuration")
 
     fields = Fields(Interface)
-
-
-# @adapter_config(required=(ISecurityManager, IAdminLayer, APIKeyConfigurationEditForm),
-#                 provides=IFormContent)
-# def api_key_configuration_content(context, request, form):
-#     """Content getter"""
-#     return get_utility(ISecurityManager)
 
 
 @adapter_config(name='apikey-configuration',

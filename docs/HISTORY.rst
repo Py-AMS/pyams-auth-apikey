@@ -1,6 +1,10 @@
 Changelog
 =========
 
+3.0.1
+-----
+ - updated position of API keys configuration menu
+
 3.0.0
 -----
  - updated Python support for versions 3.9 to 3.15
